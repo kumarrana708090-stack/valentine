@@ -1,1 +1,118 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe6e6;
+            text-align: center;
+            overflow: hidden;
+        }
 
+        h1 {
+            color: #d63384;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* H4 ko H2 kar diya gaya hai */
+        h2 {
+            color: #ff4d4d;
+            font-size: 2rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .container {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+            z-index: 1000;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .gif-container img {
+            width: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gif-container">
+        <img id="statusGif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4azRia2Z4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Cat">
+    </div>
+
+    <div id="text-area">
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+        <h2 id="extraMessage"></h2>
+    </div>
+
+    <div class="container" id="btnContainer">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const question = document.getElementById('question');
+        const extraMessage = document.getElementById('extraMessage');
+        const gif = document.getElementById('statusGif');
+        const btnContainer = document.getElementById('btnContainer');
+
+        let yesSize = 1.2; 
+
+        noBtn.addEventListener('click', () => {
+            // Yes button ka size increase logic
+            yesSize += 0.6; 
+            yesBtn.style.fontSize = yesSize + "rem";
+            yesBtn.style.padding = (yesSize * 10) + "px " + (yesSize * 20) + "px";
+
+            // No button text variety
+            const messages = ["Are you sure?", "Soch lo...", "Pachhtao ge!", "Plssssss?", "Mau, don't say no!", "Ek baar aur soch lo!"];
+            noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Text changes
+            question.innerText = "Hehehe I knew it! ❤️😘";
+            extraMessage.innerText = "I love you so much mau"; 
+            
+            // GIF change to success
+            gif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ4azRia2Z4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiMKdJ/giphy.gif"; 
+            
+            // Hide buttons after clicking Yes
+            btnContainer.style.display = "none";
+        });
+    </script>
+</body>
+</html>
